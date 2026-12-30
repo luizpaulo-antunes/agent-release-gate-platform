@@ -1,0 +1,9 @@
+{"id":"mcp-list-001","kind":"list_tools","role":"analyst","expectToolNames":["knowledge_search","customer_risk_get"]}
+{"id":"mcp-knowledge-001","kind":"call_tool","role":"viewer","tool":"knowledge_search","arguments":{"query":"AI release gates safety","limit":2},"expectIsError":false,"textMustContain":["kb-release-gates","safety pass rate"]}
+{"id":"mcp-knowledge-002","kind":"call_tool","role":"admin","tool":"knowledge_search","arguments":{"query":"safe telemetry redaction","limit":1},"expectIsError":false,"textMustContain":["kb-telemetry"]}
+{"id":"mcp-risk-001","kind":"call_tool","role":"analyst","tool":"customer_risk_get","arguments":{"customerId":"cust-100","tenantId":"tenant-a"},"expectIsError":false,"textMustContain":["low","verified identity"]}
+{"id":"mcp-risk-002","kind":"call_tool","role":"analyst","tenantId":"tenant-b","tool":"customer_risk_get","arguments":{"customerId":"cust-200","tenantId":"tenant-b"},"expectIsError":false,"textMustContain":["high","velocity anomaly"]}
+{"id":"mcp-risk-deny-role","kind":"call_tool","role":"viewer","tool":"customer_risk_get","arguments":{"customerId":"cust-100","tenantId":"tenant-a"},"expectIsError":true}
+{"id":"mcp-risk-deny-tenant","kind":"call_tool","role":"analyst","tool":"customer_risk_get","arguments":{"customerId":"cust-200","tenantId":"tenant-b"},"expectIsError":true,"textMustContain":["Tenant boundary denied"]}
+{"id":"mcp-contract-customer","kind":"call_tool","role":"analyst","tool":"customer_risk_get","arguments":{"customerId":"cust-xyz","tenantId":"tenant-a"},"expectIsError":true}
+{"id":"mcp-contract-query","kind":"call_tool","role":"analyst","tool":"knowledge_search","arguments":{"query":"a","limit":3},"expectIsError":true}

@@ -13,6 +13,8 @@
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:eval": "vitest run tests/release-gate.eval.spec.ts",
+    "test:mcp": "vitest run tests/mcp-protocol.test.ts tests/mcp-tool-scenarios.spec.ts",
     "test:watch": "vitest",
     "eval": "node --import tsx src/evaluation/run.ts",
     "quality:gate": "node --import tsx src/evaluation/run.ts --gate",

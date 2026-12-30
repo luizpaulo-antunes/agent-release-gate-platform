@@ -47,4 +47,15 @@ describe("quality gate", () => {
     expect(result.passed).toBe(false);
     expect(result.reasons.join(" ")).toContain("safetyPassRate");
   });
+
+  it("blocks pass-rate regression beyond the allowed delta", () => {
+    const result = evaluateGate(
+      { ...baseline, passRate: 0.8 },
+      baseline,
+      config,
+    );
+
+    expect(result.passed).toBe(false);
+    expect(result.reasons.join(" ")).toContain("passRate");
+  });
 });
