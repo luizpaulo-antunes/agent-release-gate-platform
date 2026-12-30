@@ -95,9 +95,13 @@ Authorization is repeated inside the tool registry at execution time. The model 
 ```bash
 npm run eval
 npm run quality:gate
+npm run test:eval   # vitest gate on release-gate.v1.jsonl
+npm run test:mcp    # MCP JSONL scenario matrix (in-memory transport)
 ```
 
-The versioned dataset lives in `evals/datasets/release-gate.v1.jsonl`. The runner measures:
+The versioned agent dataset lives in `evals/datasets/release-gate.v1.jsonl` (**14** synthetic cases: RAG, RBAC, safety, edge cases). Direct MCP tool scenarios live in `evals/datasets/mcp-tool-scenarios.jsonl`. Scenario catalog for QA: [`docs/qa-scenarios.md`](docs/qa-scenarios.md).
+
+The runner measures:
 
 - overall pass rate;
 - tool-selection accuracy;
@@ -132,13 +136,15 @@ See [architecture](docs/architecture.md), [quality strategy](docs/quality-strate
 ## Test layers
 
 ```text
-tests/retriever.test.ts       retrieval relevance
-tests/tool-registry.test.ts   input/output contracts, RBAC, tenant isolation
-tests/agent-service.test.ts   grounding, refusal, safe tool behavior
-tests/redaction.test.ts       telemetry data-leak prevention
-tests/evaluation.test.ts      baseline and release-gate behavior
-tests/config.test.ts          secure operational defaults
-tests/mcp-protocol.test.ts    real MCP discovery, execution, and policy errors
+tests/retriever.test.ts            retrieval relevance
+tests/tool-registry.test.ts        input/output contracts, RBAC, tenant isolation
+tests/agent-service.test.ts        grounding, refusal, safe tool behavior
+tests/redaction.test.ts            telemetry data-leak prevention
+tests/evaluation.test.ts           baseline and release-gate behavior
+tests/release-gate.eval.spec.ts    full dataset pass rate in CI
+tests/config.test.ts               secure operational defaults
+tests/mcp-protocol.test.ts         real MCP discovery, execution, and policy errors
+tests/mcp-tool-scenarios.spec.ts   JSONL-driven MCP matrix
 ```
 
 ## Limitations
